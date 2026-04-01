@@ -1,0 +1,82 @@
+label: "High_Altitude"
+id: 412eab8e4058621f7036b5e765dfe812
+cameras:
+- camera:
+    label: cam0
+    id: 54812562fa109c40fe90b29a59dd7798
+    line-delay-nanoseconds: 0
+    image_height: 512
+    image_width: 612
+    type: pinhole
+    intrinsics:
+      cols: 1
+      rows: 4
+      data: [448.29308777949757, 447.9978999410104, 301.68106404856, 242.76373276701213]
+    distortion:
+      type: radial-tangential  
+      parameters:
+        cols: 1
+        rows: 4
+        data: [-0.1762088977915627, 0.08539238648206524, 0.0002462342497331716, 0.00032291209479618914]
+  T_B_C:
+    cols: 4
+    rows: 4
+    data: [0.00555786,  0.99997899, -0.00333593,  0.00073847,
+         0.99994638, -0.00552847,  0.00875655,  0.00003206,
+         0.00873793, -0.00338442, -0.9999561,   0.0001082, 
+         0.,          0.,          0.,          1.        ]
+- camera:
+    label: cam1
+    id: 54812562fa109c40fe90b29a59dd7723
+    line-delay-nanoseconds: 0
+    image_height: 512
+    image_width: 612
+    type: pinhole
+
+    intrinsics:
+      cols: 1
+      rows: 4
+      data: [446.38011635796755, 445.88719476806966, 306.68683920642184, 246.3972559515397]
+    distortion:
+      type: radial-tangential  
+      parameters:
+        cols: 1
+        rows: 4
+        data: [-0.17142203909651055, 0.07427102814683195, 0.00013522240812824837, 7.182088104512626e-05]
+  T_B_C:
+    cols: 4
+    rows: 4
+    data: [0.00332251,  0.99999448, -0.00007687,  0.00215741,
+         0.9999335,  -0.00332146,  0.01104404,  0.30027538,
+         0.01104372, -0.00011356, -0.99993901, -0.0014825, 
+         0.,          0.,          0.,          1.        ]
+
+imu_params:
+  delay_imu_cam: 0.0
+  max_imu_delta_t: 0.01
+  acc_max: 176.0
+  omega_max: 17
+  # sigma_omega_c: 12.0e-4
+  # sigma_acc_c: 8.0e-3
+  # sigma_omega_bias_c: 0.03
+  # sigma_acc_bias_c: 0.1
+  # sigma_integration: 0.0
+  # g: 9.8082
+  # imu_rate: 800
+
+  sigma_omega_c: 0.004
+  sigma_acc_c: 0.08
+  sigma_omega_bias_c: 2.0e-6
+  sigma_acc_bias_c: 0.00004
+  sigma_integration: 0.0
+  g: 9.81007
+  imu_rate: 100
+
+imu_initialization:
+  velocity: [0.0, 0, 0.0]
+  omega_bias: [0.0, 0, 0.0]
+  acc_bias: [0.0, 0.0, 0.0]
+  velocity_sigma: 2.0
+  omega_bias_sigma: 0.01
+  acc_bias_sigma: 0.1
+

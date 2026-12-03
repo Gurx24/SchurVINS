@@ -135,6 +135,7 @@ public:
                                       ImuMeasurements& measurements,
                                       const bool remove_measurements);
 
+  // IMU与图像的时间戳对齐，获得与图像时间戳最近的IMU测量
   bool getClosestMeasurement(
       const double timestamp,
       ImuMeasurement& measurement) const;
@@ -151,8 +152,7 @@ public:
       double timestamp,
       Eigen::Vector3d& omega) const;
 
-  /// Assumes we are in hover condition and estimates the inital orientation by
-  /// estimating the gravity direction. The yaw direction is not deterministic.
+  // 假设处于悬停状态，通过重力方向来估计初始旋转，但无法确定航向角
   bool getInitialAttitude(
       double timestamp,
       Quaternion& R_imu_world) const;

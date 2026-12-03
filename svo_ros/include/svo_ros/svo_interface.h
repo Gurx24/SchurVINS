@@ -71,13 +71,14 @@ public:
       const std::vector<cv::Mat>& images,
       int64_t timestamp_nanoseconds);
 
+  // 设置IMU的先验，用IMU为视觉提供先验知识
   bool setImuPrior(const int64_t timestamp_nanoseconds);
 
   void publishResults(
       const std::vector<cv::Mat>& images,
       const int64_t timestamp_nanoseconds);
 
-  // Subscription and callbacks
+  // 订阅中的回调函数
   void monoCallback(const sensor_msgs::ImageConstPtr& msg);
   void stereoCallback(
       const sensor_msgs::ImageConstPtr& msg0,
@@ -85,12 +86,11 @@ public:
   void imuCallback(const sensor_msgs::ImuConstPtr& imu_msg);
   void inputKeyCallback(const std_msgs::StringConstPtr& key_input);
 
-
-  // These functions are called before and after monoCallback or stereoCallback.
-  // a derived class can implement some additional logic here.
+  // 函数被调用在monoCallback或stereoCallback的前后，派生类可以在这里实现一些额外的逻辑
   virtual void imageCallbackPreprocessing(int64_t timestamp_nanoseconds) {}
   virtual void imageCallbackPostprocessing() {}
-
+  
+  // 订阅IMU、图像和远程控制输入
   void subscribeImu();
   void subscribeImage();
   void subscribeRemoteKey();

@@ -294,7 +294,10 @@ bool ImuHandler::getRelativeRotationPrior(
     else
       dt = it_plus->timestamp_ - it->timestamp_;
 
+    // 用角速度名义值进行积分
+    // omega_nominal = omega_measured - omega_bias
     const Eigen::Vector3d omega_corrected = it->angular_velocity_ - omega_bias_;
+    // IMU坐标系下(局部)的增量，右乘
     R_oldimu_newimu = R_oldimu_newimu * Quaternion::exp(omega_corrected*dt);
   }
   return true;
@@ -476,6 +479,7 @@ bool ImuHandler::getInitialAttitude(
   // TODO: make sure z != -1,0,0
   Eigen::Vector3d p(1,0,0);
   Eigen::Vector3d p_alternative(0,1,0);
+  // 确保z轴不在x轴或y轴方向上，否则会导致后续计算的数值不稳定
   if(std::fabs(z.dot(p)) > std::fabs(z.dot(p_alternative)))
     p = p_alternative;
   Eigen::Vector3d y = z.cross(p); // make sure gravity is not in x direction

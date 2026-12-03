@@ -282,6 +282,7 @@ void SvoInterface::publishResults(
 
 bool SvoInterface::setImuPrior(const int64_t timestamp_nanoseconds)
 {
+  // 确保初始化时有充足的运动信息
   if(svo_->getBundleAdjuster())
   {
     //if we use backend, this will take care of setting priors
@@ -296,6 +297,7 @@ bool SvoInterface::setImuPrior(const int64_t timestamp_nanoseconds)
     return true;
   }
 
+  // 静态初始化时：利用加速度计测量到的重力向量，计算出当前的倾斜角度
   if(imu_handler_ && !svo_->hasStarted() && set_initial_attitude_from_gravity_)
   {
     // set initial orientation
@@ -312,9 +314,11 @@ bool SvoInterface::setImuPrior(const int64_t timestamp_nanoseconds)
       return false;
     }
   }
+  // 运行过程中：运动预测/补偿
   else if(imu_handler_ && svo_->getLastFrames())
   {
     // set incremental rotation prior
+    // 设置增量的旋转先验
     Quaternion R_lastimu_newimu;
     if(imu_handler_->getRelativeRotationPrior(
          svo_->getLastFrames()->getMinTimestampNanoseconds() *
@@ -334,6 +338,7 @@ void SvoInterface::monoCallback(const sensor_msgs::ImageConstPtr& msg)
   if(idle_)
     return;
 
+  // 将ROS图像消息转换为OpenCV图像
   cv::Mat image;
   try
   {
@@ -344,6 +349,7 @@ void SvoInterface::monoCallback(const sensor_msgs::ImageConstPtr& msg)
     ROS_ERROR("cv_bridge exception: %s", e.what());
   }
 
+  // 存入容器
   std::vector<cv::Mat> images;
   images.push_back(image.clone());
 

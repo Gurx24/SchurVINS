@@ -22,12 +22,15 @@ void SvoNodeBase::initThirdParty(int argc, char **argv)
   ros::init(argc, argv, "svo");
 }
 
+// 构造函数初始化，传入node_handle，通过参数判断是单目还是双目
+// 通过构造函数初始化svo_interface_成员变量(对象)
 SvoNodeBase::SvoNodeBase()
 : node_handle_(), private_node_handle_("~"), type_(
     vk::param<bool>(private_node_handle_, "pipeline_is_stereo", false) ?
         svo::PipelineType::kStereo : svo::PipelineType::kMono),
         svo_interface_(type_, node_handle_, private_node_handle_)
 {
+  // 判断是VIO还是VO
   if (svo_interface_.imu_handler_)
   {
     svo_interface_.subscribeImu();
